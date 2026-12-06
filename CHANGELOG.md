@@ -1,5 +1,34 @@
 # Changelog
 
+## Milestone 1.1: Core, persistence and agent host (2026-12-06)
+
+**What changed**
+
+- `SessionOrchestrator` (Nexus.Core): the full state table from the spec. The session row and dirty flag are written before any desktop change; every transition is persisted and logged to `event_log`. Grace timer, reconnect handling, detach wait, 3-pass verification with targeted re-apply, safety net, manual restore from any state, and crash recovery (`RecoverAsync`).
+- `DesktopComparer`: compares a target desktop with the current one (physical displays, primary, position, resolution, refresh, HDR, all six audio roles, power plan). Virtual displays are ignored.
+- `BaselineTracker`: saves the idle baseline only while idle, only with a physical display and no virtual display, and only when it changed.
+- `SqliteStateStore` (Nexus.Persistence): `baseline`, `session`, `event_log` and `settings` tables in `%LOCALAPPDATA%\Nexus\nexus.db`, WAL mode, schema versioned with `user_version`.
+- `nexus-agent.exe` (Nexus.Agent): tray app with status, Console Mode, Restore Desktop Now, Open logs folder and Exit. Single instance per user session, starts at logon (HKCU Run key, skip with `--no-autostart`), JSON-lines logs in `%LOCALAPPDATA%\Nexus\logs`, logs its working set at start and after 30 s.
+- Pipe server: `nexus-agent-<user SID>`, ACL limited to the signed-in user and SYSTEM, length-prefixed JSON (`PipeProtocol` in Core).
+- `nexus-hook agent status | restore | signal <started|disconnected|reconnected|ended> [client] | console <on|off>`: drives the agent by hand for testing.
+- `tests/Nexus.Core.Tests`: 22 orchestrator tests covering every transition (including kill-and-restart recovery), plus comparer, baseline, SQLite and pipe protocol tests.
+
+**What to test on the host**
+
+1. `dotnet build Nexus.slnx -c Release` and `dotnet test Nexus.slnx -c Release`.
+2. Run `src\Nexus.Agent\bin\x64\Release\net10.0-windows10.0.19041.0\nexus-agent.exe`. A tray icon appears; its menu shows "Nexus: Idle (dry run)".
+3. In a terminal: `nexus-hook agent status`, then `nexus-hook agent signal started Deck`, `nexus-hook agent signal disconnected`, wait 20 s, `nexus-hook agent status` (should be back to Idle). Nothing on screen should change: the agent is in dry-run mode.
+4. Open the logs folder from the tray and check the session timeline in today's `nexus-*.jsonl`.
+5. Start a second copy of `nexus-agent.exe`: it should exit at once.
+
+**Not done, and why**
+
+- The agent always runs in dry-run mode: it reads the real desktop but only logs the display, audio and power changes it would make. The real engine is Milestone 1.2.
+- The baseline monitor listens to `SystemEvents.DisplaySettingsChanged` and polls audio defaults every 5 s instead of registering an `IMMNotificationClient`; the result is the same debounced capture.
+- Apollo session detection for recovery (`apolloSessionActive`) is hard-coded to false until Milestone 1.3.
+- Test package versions float (`17.*`, `2.9.*`, `3.1.*`, `10.0.*`) because this code was written without NuGet access; pin them once the first restore succeeds.
+- Not compiled yet (no Windows build environment where it was written).
+
 ## Task 0: Apollo probe tools (2026-12-06)
 
 **What changed**

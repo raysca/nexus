@@ -13,8 +13,9 @@ Needs Windows 11, the .NET 10 SDK and (for the Control Center, later) Visual Stu
 
 ```powershell
 dotnet build Nexus.slnx -c Release
+dotnet test Nexus.slnx -c Release
 ```
 
 ## Status
 
-Task 0 (Apollo probe tools) is written; see `docs/spikes/apollo-probe-setup.md` to run it. Work happens directly on `main`; `CHANGELOG.md` says what to test after each task.
+Task 0 (Apollo probe tools) and Milestone 1.1 (state machine, SQLite store, tray agent in dry-run mode) are written; see `docs/spikes/apollo-probe-setup.md` to run the probe. Work happens directly on `main`; `CHANGELOG.md` says what to test after each task.

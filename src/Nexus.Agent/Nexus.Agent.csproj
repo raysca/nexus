@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>nexus-agent</AssemblyName>
+    <RootNamespace>Nexus.Agent</RootNamespace>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nexus.Core\Nexus.Core.csproj" />
+    <ProjectReference Include="..\Nexus.Native\Nexus.Native.csproj" />
+    <ProjectReference Include="..\Nexus.Persistence\Nexus.Persistence.csproj" />
+  </ItemGroup>
+</Project>

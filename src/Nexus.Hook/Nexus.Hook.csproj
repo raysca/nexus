@@ -4,4 +4,7 @@
     <AssemblyName>nexus-hook</AssemblyName>
     <RootNamespace>Nexus.Hook</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nexus.Core\Nexus.Core.csproj" />
+  </ItemGroup>
 </Project>

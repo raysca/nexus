@@ -11,8 +11,25 @@ using Nexus.Hook;
 //   nexus-hook probe undo
 //
 // do / undo forwarding to the User Agent arrives in Milestone 1.3.
+//
+//   nexus-hook agent ...    Manual testing: send status, restore or signal requests to the User Agent.
 
 var started = Stopwatch.GetTimestamp();
+
+// Manual testing against the User Agent; never registered in Apollo.
+if (args.Length > 0 && args[0].Equals("agent", StringComparison.OrdinalIgnoreCase))
+{
+    try
+    {
+        return await AgentClient.RunAsync(args);
+    }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine($"Could not reach the Nexus agent: {ex.Message}");
+        return 1;
+    }
+}
+
 try
 {
     var mode = args.Length > 0 ? args[0].ToLowerInvariant() : "";

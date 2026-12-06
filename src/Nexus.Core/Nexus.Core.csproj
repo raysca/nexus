@@ -6,4 +6,7 @@
     <SupportedOSPlatformVersion></SupportedOSPlatformVersion>
     <RootNamespace>Nexus.Core</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexus.Core.Tests" />
+  </ItemGroup>
 </Project>
