@@ -16,7 +16,7 @@
 **What to test on the host**
 
 1. `dotnet build Nexus.slnx -c Release` and `dotnet test Nexus.slnx -c Release`.
-2. Run `src\Nexus.Agent\bin\x64\Release\net10.0-windows10.0.19041.0\nexus-agent.exe`. A tray icon appears; its menu shows "Nexus: Idle (dry run)".
+2. Run `src\Nexus.Agent\bin\Release\net10.0-windows10.0.19041.0\nexus-agent.exe`. A tray icon appears; its menu shows "Nexus: Idle (dry run)".
 3. In a terminal: `nexus-hook agent status`, then `nexus-hook agent signal started Deck`, `nexus-hook agent signal disconnected`, wait 20 s, `nexus-hook agent status` (should be back to Idle). Nothing on screen should change: the agent is in dry-run mode.
 4. Open the logs folder from the tray and check the session timeline in today's `nexus-*.jsonl`.
 5. Start a second copy of `nexus-agent.exe`: it should exit at once.
