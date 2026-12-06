@@ -27,7 +27,7 @@
 - The baseline monitor listens to `SystemEvents.DisplaySettingsChanged` and polls audio defaults every 5 s instead of registering an `IMMNotificationClient`; the result is the same debounced capture.
 - Apollo session detection for recovery (`apolloSessionActive`) is hard-coded to false until Milestone 1.3.
 - Test package versions float (`17.*`, `2.9.*`, `3.1.*`, `10.0.*`) because this code was written without NuGet access; pin them once the first restore succeeds.
-- Not compiled yet (no Windows build environment where it was written).
+- Built on the host with 0 warnings. The first test run found a real race in the grace timer (it read its cancellation token after a reconnect could already have disposed the source); fixed.
 
 ## Task 0: Apollo probe tools (2026-12-06)
 
@@ -52,4 +52,4 @@
 - `nexus-probe` polls every 250 ms instead of listening for `WM_DISPLAYCHANGE` and `IMMNotificationClient`. That is accurate enough for the timeline and avoids a message loop and COM callbacks in a throwaway tool; the User Agent will use the events.
 - The solution file is `Nexus.slnx` (the XML format that .NET 10 and Visual Studio 2026 use by default) rather than `Nexus.sln`.
 - Virtual-display detection (`IsVirtual`) is a guess based on the indirect output technology that IddCx drivers report, plus "SudoVDA"/"SudoMaker" in the device path. Task 0 confirms the real identifiers.
-- This code was written without a Windows build environment and has not been compiled yet.
+- Built on the host with 0 warnings and 0 errors.

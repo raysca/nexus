@@ -187,6 +187,10 @@ public sealed class SessionOrchestrator
 
         var cancel = new CancellationTokenSource();
         _graceCancel = cancel;
+
+        // Take the token now: a reconnect can cancel and dispose the source before the task below starts,
+        // and reading Token from a disposed source throws. A token taken earlier stays valid and cancelled.
+        var token = cancel.Token;
         var grace = _settings().GracePeriod;
         _log.Info("grace period started", new { seconds = grace.TotalSeconds }, session.Id);
 
@@ -194,7 +198,7 @@ public sealed class SessionOrchestrator
         {
             try
             {
-                await _delay.DelayAsync(grace, DelayPurpose.Grace, cancel.Token).ConfigureAwait(false);
+                await _delay.DelayAsync(grace, DelayPurpose.Grace, token).ConfigureAwait(false);
             }
             catch (OperationCanceledException)
             {
