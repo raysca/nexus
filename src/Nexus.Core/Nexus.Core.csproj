@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Core holds contracts and logic only, with no Win32 calls, so it targets plain net10.0
+       and its tests can run on any OS. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <SupportedOSPlatformVersion></SupportedOSPlatformVersion>
+    <RootNamespace>Nexus.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

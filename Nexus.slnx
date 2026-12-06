@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/Nexus.Core/Nexus.Core.csproj" />
+    <Project Path="src/Nexus.Native/Nexus.Native.csproj" />
+    <Project Path="src/Nexus.Hook/Nexus.Hook.csproj" />
+    <Project Path="src/Nexus.Probe/Nexus.Probe.csproj" />
+  </Folder>
+</Solution>

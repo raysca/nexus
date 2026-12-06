@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>nexus-hook</AssemblyName>
+    <RootNamespace>Nexus.Hook</RootNamespace>
+  </PropertyGroup>
+</Project>

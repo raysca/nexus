@@ -7,6 +7,14 @@ A Windows host utility that turns Apollo into a console-like game streaming host
 - [`docs/SPEC-phase1.md`](docs/SPEC-phase1.md): the Phase 1 build spec. Start here.
 - [`docs/DESIGN.md`](docs/DESIGN.md): the full architecture and roadmap.
 
+## Build
+
+Needs Windows 11, the .NET 10 SDK and (for the Control Center, later) Visual Studio 2026 with the WinUI workload.
+
+```powershell
+dotnet build Nexus.slnx -c Release
+```
+
 ## Status
 
-Phase 1 has not started. Work happens directly on `main`; see `CHANGELOG.md` once it exists for what to test after each task.
+Task 0 (Apollo probe tools) is written; see `docs/spikes/apollo-probe-setup.md` to run it. Work happens directly on `main`; `CHANGELOG.md` says what to test after each task.
