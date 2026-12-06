@@ -18,4 +18,4 @@ dotnet test Nexus.slnx -c Release
 
 ## Status
 
-Task 0 (Apollo probe tools) and Milestone 1.1 (state machine, SQLite store, tray agent in dry-run mode) are written; see `docs/spikes/apollo-probe-setup.md` to run the probe. Work happens directly on `main`; `CHANGELOG.md` says what to test after each task.
+Task 0 (Apollo probe tools) and Milestone 1.1 (state machine, SQLite store, tray agent in dry-run mode) are done; Milestone 1.2 is next. `CLAUDE.md` has the full handoff notes; see `docs/spikes/apollo-probe-setup.md` to run the probe. Work happens directly on `main`; `CHANGELOG.md` says what to test after each task.
